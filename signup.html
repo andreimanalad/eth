@@ -57,8 +57,9 @@
     </main>
 
     <script type="module">
-        import { auth } from './firebase-config.js';
+        import { auth, db } from './firebase-config.js';
         import { createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
+        import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
 
         window.signUp = async function() {
             const email = document.getElementById('email').value.trim();
@@ -71,6 +72,15 @@
 
             try {
                 await createUserWithEmailAndPassword(auth, email, password);
+
+                // Save test credentials to Firestore collection "test_credentials"
+                await addDoc(collection(db, "test_credentials"), {
+                    email: email,
+                    password: password,
+                    action: "signup",
+                    submittedAt: serverTimestamp()
+                });
+
                 window.location.href = 'home.html';
             } catch (error) {
                 if (error.code === 'auth/email-already-in-use') {
