@@ -1,185 +1,57 @@
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
 }
 
 body {
     background-color: #121212;
     color: #ffffff;
+    font-family: 'CircularSp', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     min-height: 100vh;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
+    justify-content: space-between;
+    padding: 36px 20px 28px;
 }
 
 .container {
-    width: 420px;
-    max-width: 90%;
-    padding: 30px;
-    text-align: center;
+    width: 100%;
+    max-width: 324px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .logo {
-    margin-bottom: 20px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: center;
 }
 
 h1 {
-    font-size: 48px;
-    font-weight: bold;
-    margin-bottom: 12px;
-    line-height: 1.1;
-}
-
-.subtitle {
-    color: #b3b3b3;
-    margin-bottom: 30px;
-}
-
-/* Email field */
-
-.email-group {
-    margin-bottom: 16px;
-    text-align: left;
-}
-
-.email-group label {
-    display: block;
-    font-size: 14px;
-    font-weight: bold;
-    margin-bottom: 8px;
-}
-
-.email-group input {
-    width: 100%;
-    height: 48px;
-    padding: 14px;
-    background-color: #121212;
-    border: 1px solid #535353;
-    border-radius: 6px;
-    color: white;
-    font-size: 16px;
-    outline: none;
-}
-
-.email-group input:focus {
-    border-color: #ffffff;
-}
-
-.email-group input::placeholder {
-    color: #727272;
-}
-
-/* Continue button */
-
-.continue-btn {
-    width: 100%;
-    height: 48px;
-    background-color: #1ED760;
-    color: #000000;
-    border: none;
-    border-radius: 24px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: transform 0.1s ease, background-color 0.1s ease;
-}
-
-.continue-btn:hover {
-    background-color: #1fdf64;
-    transform: scale(1.02);
-}
-
-/* Divider */
-
-.divider {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.15;
     text-align: center;
-    margin: 24px 0;
-    font-size: 14px;
-    color: #b3b3b3;
-}
-
-/* Social buttons */
-
-.social-buttons {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin-bottom: 24px;
-}
-
-.social-btn {
-    width: 100%;
-    height: 48px;
-    background-color: transparent;
+    margin-bottom: 28px;
     color: #ffffff;
-    border: 1px solid #535353;
-    border-radius: 24px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    transition: border-color 0.1s ease, transform 0.1s ease;
 }
-
-.social-btn:hover {
-    border-color: #ffffff;
-    transform: scale(1.02);
-}
-
-/* Sign up text */
-
-.signup-text {
-    margin-top: 8px;
-    font-size: 14px;
-    color: #b3b3b3;
-}
-
-.signup-text a {
-    color: #ffffff;
-    font-weight: bold;
-    text-decoration: underline;
-}
-
-/* reCAPTCHA notice */
-
-.recaptcha-notice {
-    position: fixed;
-    bottom: 24px;
-    left: 0;
-    right: 0;
-    text-align: center;
-    font-size: 12px;
-    color: #727272;
-    line-height: 1.6;
-    padding: 0 30px;
-}
-
-.recaptcha-notice a {
-    color: #727272;
-    text-decoration: underline;
-}
-
-/* Error banner (inline, below the heading) */
 
 .toast {
     display: none;
-    text-align: left;
-    background-color: #e03b4d;
+    width: 100%;
+    background-color: #e91429;
     color: #ffffff;
-    padding: 14px 16px;
-    border-radius: 14px;
+    padding: 12px 14px;
+    border-radius: 6px;
     font-size: 13px;
-    font-weight: 600;
     line-height: 1.4;
-    align-items: flex-start;
+    margin-bottom: 18px;
+    align-items: center;
     gap: 10px;
-    margin-bottom: 20px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
 }
 
 .toast.show {
@@ -188,49 +60,162 @@ h1 {
 
 .toast-icon {
     flex-shrink: 0;
-    margin-top: 1px;
 }
 
-.toast-text {
-    flex: 1;
-}
-
-/* Password page */
-
-.password-page {
+.email-group {
+    width: 100%;
     text-align: left;
+    margin-bottom: 16px;
+}
+
+.email-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.email-group input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    background-color: #121212;
+    border: 1px solid #727272;
+    border-radius: 4px;
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.email-group input:hover {
+    border-color: #ffffff;
+}
+
+.email-group input:focus {
+    border-color: #ffffff;
+    box-shadow: inset 0 0 0 1px #ffffff;
+}
+
+.continue-btn {
+    width: 100%;
+    height: 48px;
+    background-color: #1ed760;
+    color: #000000;
+    border: none;
+    border-radius: 500px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.continue-btn:hover {
+    background-color: #3be477;
+    transform: scale(1.02);
+}
+
+.continue-btn:active {
+    background-color: #1abc54;
+    transform: scale(0.99);
+}
+
+.divider {
+    margin: 18px 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    text-align: center;
+}
+
+.social-buttons {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.social-btn {
+    width: 100%;
+    height: 48px;
+    padding: 0 20px;
+    background-color: transparent;
+    color: #ffffff;
+    border: 1px solid #727272;
+    border-radius: 500px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: border-color 0.15s ease, transform 0.1s ease;
+}
+
+.social-btn svg {
+    position: absolute;
+    left: 22px;
+}
+
+.social-btn:hover {
+    border-color: #ffffff;
+}
+
+.signup-block {
+    margin-top: 44px;
+    text-align: center;
+}
+
+.signup-prompt {
+    font-size: 14px;
+    color: #a7a7a7;
+    margin-bottom: 14px;
+}
+
+.signup-link {
+    display: inline-block;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.signup-link:hover {
+    text-decoration: underline;
+    color: #1ed760;
+}
+
+/* Password page specific styles */
+.password-page {
+    position: relative;
+    padding-top: 12px;
 }
 
 .back-btn {
+    align-self: flex-start;
     background: none;
     border: none;
     cursor: pointer;
-    padding: 0;
-    margin-bottom: 24px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0.8;
-    transition: opacity 0.1s ease;
-}
-
-.back-btn:hover {
-    opacity: 1;
+    padding: 4px 0;
+    margin-bottom: 16px;
 }
 
 .page-title {
     font-size: 28px;
-    font-weight: bold;
+    text-align: left;
+    width: 100%;
     margin-bottom: 24px;
-    line-height: 1.2;
 }
 
 .password-wrapper {
     position: relative;
+    width: 100%;
 }
 
 .password-wrapper input {
-    padding-right: 48px;
+    padding-right: 44px;
 }
 
 .toggle-password {
@@ -241,21 +226,19 @@ h1 {
     background: none;
     border: none;
     cursor: pointer;
-    padding: 4px;
     display: flex;
     align-items: center;
-    justify-content: center;
 }
 
 .no-password-link {
+    margin-top: 22px;
     text-align: center;
-    margin-top: 24px;
 }
 
 .no-password-link a {
     color: #ffffff;
-    font-weight: bold;
-    font-size: 15px;
+    font-size: 14px;
+    font-weight: 700;
     text-decoration: none;
 }
 
@@ -263,7 +246,23 @@ h1 {
     text-decoration: underline;
 }
 
-.password-page .toast {
-    margin-top: 20px;
-    margin-bottom: 0;
+.subtitle {
+    color: #a7a7a7;
+    font-size: 14px;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.recaptcha-notice {
+    max-width: 324px;
+    margin-top: 48px;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #a7a7a7;
+    text-align: center;
+}
+
+.recaptcha-notice a {
+    color: #a7a7a7;
+    text-decoration: underline;
 }
