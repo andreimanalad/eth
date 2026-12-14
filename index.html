@@ -30,7 +30,7 @@
 
         <div class="email-group">
             <label for="email">Email</label>
-            <input type="email" id="email">
+            <input type="email" id="email" placeholder="name@domain.com">
         </div>
 
         <button class="continue-btn" type="button" onclick="continueWithEmail()">
@@ -78,6 +78,8 @@
     </div>
 
     <script>
+        const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
         function triggerToast(message) {
             const toast = document.getElementById('toast');
             toast.querySelector('.toast-text').textContent = message;
@@ -94,8 +96,8 @@
 
         function continueWithEmail() {
             const email = document.getElementById('email').value.trim();
-            if (!email) {
-                triggerToast('Please enter your email to continue.');
+            if (!EMAIL_REGEX.test(email)) {
+                triggerToast('Please enter a valid email address (e.g., name@domain.com).');
                 return;
             }
             window.location.href = 'password.html?email=' + encodeURIComponent(email);

@@ -29,14 +29,18 @@
         import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
 
         onAuthStateChanged(auth, (user) => {
+            const demoEmail = sessionStorage.getItem('demo_user_email');
             if (user) {
                 document.getElementById('user-email').textContent = `Logged in as ${user.email}`;
+            } else if (demoEmail) {
+                document.getElementById('user-email').textContent = `Logged in as ${demoEmail}`;
             } else {
                 window.location.href = 'index.html';
             }
         });
 
         window.logOut = async function() {
+            sessionStorage.removeItem('demo_user_email');
             await signOut(auth);
             window.location.href = 'index.html';
         };
