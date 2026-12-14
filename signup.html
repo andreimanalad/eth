@@ -5,101 +5,606 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Music Hub | Sign Up</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        .signup-wrapper {
+            width: 100%;
+            max-width: 380px;
+            margin: 0 auto;
+            padding: 32px 20px;
+            box-sizing: border-box;
+        }
+        .step-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .progress-track {
+            width: 100%;
+            height: 2px;
+            background-color: #3e3e3e;
+            margin: 20px 0 16px;
+            position: relative;
+        }
+        .progress-fill {
+            height: 100%;
+            background-color: #1ED760;
+            transition: width 0.25s ease;
+        }
+        .step-nav {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 24px;
+            text-align: left;
+        }
+        .step-back {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+        }
+        .step-meta {
+            display: flex;
+            flex-direction: column;
+        }
+        .step-count {
+            font-size: 13px;
+            color: #a7a7a7;
+            margin-bottom: 2px;
+        }
+        .step-heading {
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0;
+        }
+        .warning-banner {
+            display: none;
+            background-color: #ffa42b;
+            color: #000000;
+            padding: 12px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            line-height: 1.4;
+            margin-top: 12px;
+            align-items: flex-start;
+            gap: 10px;
+            text-align: left;
+        }
+        .warning-banner.show {
+            display: flex;
+        }
+        .warning-banner a {
+            color: #000000;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+        .field-hint {
+            font-size: 12px;
+            color: #a7a7a7;
+            margin: 4px 0 8px;
+            text-align: left;
+        }
+        .field-error {
+            display: none;
+            color: #f15e6c;
+            font-size: 12px;
+            margin-top: 6px;
+            align-items: center;
+            gap: 6px;
+            text-align: left;
+        }
+        .field-error.show {
+            display: flex;
+        }
+        input.input-error, select.input-error {
+            border-color: #f15e6c !important;
+        }
+        .pw-rules {
+            margin: 14px 0 22px;
+            text-align: left;
+        }
+        .pw-rules-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+        .pw-rule {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+        .rule-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 1px solid #727272;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .pw-rule.valid .rule-dot {
+            background-color: #1ED760;
+            border-color: #1ED760;
+        }
+        .dob-row {
+            display: grid;
+            grid-template-columns: 72px 1fr 92px;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .dob-row input, .dob-row select {
+            width: 100%;
+            padding: 12px;
+            background-color: #121212;
+            border: 1px solid #727272;
+            border-radius: 4px;
+            color: #ffffff;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        .gender-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px 20px;
+            margin: 12px 0 24px;
+            text-align: left;
+        }
+        .gender-option {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 400;
+            color: #ffffff;
+            cursor: pointer;
+            margin: 0;
+            width: auto;
+        }
+        .gender-option input[type="radio"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 16px !important;
+            height: 16px !important;
+            min-width: 16px;
+            padding: 0 !important;
+            margin: 0 !important;
+            border: 1px solid #727272;
+            border-radius: 50%;
+            background-color: #121212;
+            display: inline-grid;
+            place-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .gender-option input[type="radio"]:hover {
+            border-color: #1ED760;
+        }
+        .gender-option input[type="radio"]:checked {
+            border-color: #1ED760;
+            background-color: #1ED760;
+        }
+        .gender-option input[type="radio"]:checked::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: #121212;
+        }
+        .terms-box {
+            background-color: #2a2a2a;
+            border-radius: 6px;
+            padding: 14px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            text-align: left;
+            cursor: pointer;
+        }
+        .terms-box input[type="checkbox"] {
+            accent-color: #1ED760;
+            width: 18px !important;
+            height: 18px !important;
+            min-width: 18px;
+            padding: 0 !important;
+            margin: 2px 0 0 0 !important;
+            flex-shrink: 0;
+        }
+        .terms-box span {
+            font-size: 13px;
+            color: #ffffff;
+            line-height: 1.4;
+        }
+        .terms-box a {
+            color: #1ED760;
+            text-decoration: underline;
+        }
+        .step-panel {
+            display: none;
+        }
+        .step-panel.active {
+            display: block;
+        }
+    </style>
 </head>
 <body>
 
-    <main class="container password-page">
+    <main class="signup-wrapper">
 
-        <button class="back-btn" type="button" onclick="window.location.href='index.html'" aria-label="Go back">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
-                <path d="M15 18l-6-6 6-6" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <div class="step-header">
+            <svg viewBox="0 0 24 24" width="38" height="38" fill="#ffffff">
+                <circle cx="12" cy="12" r="12"/>
+                <path d="M17.5 16.2c-.2.3-.6.4-.9.2-2.5-1.5-5.6-1.9-9.3-1-.4.1-.7-.1-.8-.5-.1-.4.1-.7.5-.8 4-.9 7.5-.5 10.3 1.2.3.2.4.6.2.9zm1.2-2.7c-.3.4-.8.5-1.1.3-2.9-1.8-7.3-2.3-10.7-1.2-.4.1-.9-.1-1-.5-.1-.4.1-.9.5-1 3.9-1.2 8.7-.6 12 1.4.4.2.5.7.3 1zm.1-2.8C15.2 8.6 9 8.4 5.4 9.5c-.5.2-1.1-.1-1.2-.6-.2-.5.1-1.1.6-1.2 4.1-1.2 11-1 15 1.3.5.3.6.9.4 1.4-.3.5-.9.6-1.4.3z" fill="#121212"/>
             </svg>
-        </button>
-
-        <h1 class="page-title">Sign up to start listening</h1>
-
-        <div class="email-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" placeholder="name@domain.com">
         </div>
 
-        <div class="email-group">
-            <label for="password">Create a password</label>
-            <div class="password-wrapper">
-                <input type="password" id="password" placeholder="At least 6 characters">
-                <button class="toggle-password" type="button" onclick="togglePassword()" aria-label="Show password">
-                    <svg id="eye-icon" viewBox="0 0 24 24" width="20" height="20" fill="none">
-                        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" stroke="#b3b3b3" stroke-width="1.5"/>
-                        <circle cx="12" cy="12" r="3" stroke="#b3b3b3" stroke-width="1.5"/>
-                        <line id="eye-slash" x1="3" y1="3" x2="21" y2="21" stroke="#b3b3b3" stroke-width="1.5"/>
+        <!-- STEP 0: Email entry -->
+        <section id="step-0" class="step-panel active">
+            <h1 style="text-align: center; margin-bottom: 24px;">Sign up to start listening</h1>
+
+            <div id="toast" class="toast">
+                <svg class="toast-icon" viewBox="0 0 24 24" width="20" height="20" fill="none">
+                    <circle cx="12" cy="12" r="10" stroke="#ffffff" stroke-width="1.5"/>
+                    <rect x="11.25" y="6.5" width="1.5" height="7" rx="0.75" fill="#ffffff"/>
+                    <rect x="11.25" y="15.5" width="1.5" height="1.5" rx="0.75" fill="#ffffff"/>
+                </svg>
+                <span class="toast-text">Social sign-up is unavailable. Continue with your email instead.</span>
+            </div>
+
+            <div class="email-group">
+                <label for="email">Email address</label>
+                <input type="email" id="email" placeholder="name@domain.com">
+                <div id="email-error" class="field-error">
+                    <span>ⓘ</span> <span id="email-error-text">Enter a valid email address.</span>
+                </div>
+            </div>
+
+            <div id="existing-banner" class="warning-banner">
+                <span style="font-weight: 700; font-size: 16px;">ⓘ</span>
+                <span>This address is already linked to an existing account. To continue, <a href="index.html">Log in</a>.</span>
+            </div>
+
+            <button class="continue-btn" type="button" style="margin-top: 18px;" onclick="goToStep1()">
+                Next
+            </button>
+
+            <div class="divider">or</div>
+
+            <div class="social-buttons">
+                <button class="social-btn" type="button" onclick="showSocialToast()">
+                    <svg viewBox="0 0 24 24" width="20" height="20">
+                        <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/>
+                        <path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.1-4 1.1-3.1 0-5.7-2.1-6.6-4.9H1.4v3.1C3.4 21.3 7.4 24 12 24z"/>
+                        <path fill="#FBBC05" d="M5.4 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3V6.6H1.4C.5 8.3 0 10.1 0 12s.5 3.7 1.4 5.4l4-3.1z"/>
+                        <path fill="#EA4335" d="M12 4.8c1.7 0 3.3.6 4.5 1.8l3.4-3.4C17.9 1.2 15.2 0 12 0 7.4 0 3.4 2.7 1.4 6.6l4 3.1c.9-2.8 3.5-4.9 6.6-4.9z"/>
                     </svg>
+                    Sign up with Google
+                </button>
+
+                <button class="social-btn" type="button" onclick="showSocialToast()">
+                    <svg viewBox="0 0 384 512" width="18" height="18" fill="#ffffff">
+                        <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/>
+                    </svg>
+                    Sign up with Apple
                 </button>
             </div>
-        </div>
 
-        <button class="continue-btn" type="button" onclick="signUp()">
-            Sign up
-        </button>
+            <p class="signup-text" style="text-align: center; margin-top: 24px;">
+                Already have an account? <a href="index.html">Log in</a>
+            </p>
+        </section>
 
-        <p class="signup-text" style="text-align: center; margin-top: 24px;">
-            Already have an account? <a href="index.html">Log in here</a>
-        </p>
+        <!-- STEP 1 OF 3: Create a password -->
+        <section id="step-1" class="step-panel">
+            <div class="progress-track"><div class="progress-fill" style="width: 33.3%;"></div></div>
 
-        <div id="toast" class="toast">
-            <svg class="toast-icon" viewBox="0 0 24 24" width="20" height="20" fill="none">
-                <circle cx="12" cy="12" r="10" stroke="#ffffff" stroke-width="1.5"/>
-                <rect x="11.25" y="6.5" width="1.5" height="7" rx="0.75" fill="#ffffff"/>
-                <rect x="11.25" y="15.5" width="1.5" height="1.5" rx="0.75" fill="#ffffff"/>
-            </svg>
-            <span class="toast-text"></span>
+            <div class="step-nav">
+                <button class="step-back" type="button" onclick="showStep(0)" aria-label="Back">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                        <path d="M15 18l-6-6 6-6" stroke="#a7a7a7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <div class="step-meta">
+                    <span class="step-count">Step 1 of 3</span>
+                    <h2 class="step-heading">Create a password</h2>
+                </div>
+            </div>
+
+            <div class="email-group">
+                <label for="password">Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="password" oninput="validatePasswordLive()">
+                    <button class="toggle-password" type="button" onclick="togglePassword()" aria-label="Show password">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" stroke="#b3b3b3" stroke-width="1.5"/>
+                            <circle cx="12" cy="12" r="3" stroke="#b3b3b3" stroke-width="1.5"/>
+                            <line id="eye-slash" x1="3" y1="3" x2="21" y2="21" stroke="#b3b3b3" stroke-width="1.5"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="pw-rules">
+                <div class="pw-rules-title">Your password must contain at least</div>
+                <div id="rule-letter" class="pw-rule"><span class="rule-dot"></span> 1 letter</div>
+                <div id="rule-special" class="pw-rule"><span class="rule-dot"></span> 1 number or special character (example: # ? ! &amp;)</div>
+                <div id="rule-length" class="pw-rule"><span class="rule-dot"></span> 10 characters</div>
+            </div>
+
+            <button class="continue-btn" type="button" onclick="goToStep2()">Next</button>
+        </section>
+
+        <!-- STEP 2 OF 3: Tell us about yourself -->
+        <section id="step-2" class="step-panel">
+            <div class="progress-track"><div class="progress-fill" style="width: 66.6%;"></div></div>
+
+            <div class="step-nav">
+                <button class="step-back" type="button" onclick="showStep(1)" aria-label="Back">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                        <path d="M15 18l-6-6 6-6" stroke="#a7a7a7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <div class="step-meta">
+                    <span class="step-count">Step 2 of 3</span>
+                    <h2 class="step-heading">Tell us about yourself</h2>
+                </div>
+            </div>
+
+            <div class="email-group">
+                <label for="display-name">Name</label>
+                <div class="field-hint">This name will appear on your profile</div>
+                <input type="text" id="display-name">
+                <div id="name-error" class="field-error">
+                    <span>ⓘ</span> <span>Enter a name for your profile.</span>
+                </div>
+            </div>
+
+            <div class="email-group" style="margin-top: 16px;">
+                <label>Date of birth</label>
+                <div class="field-hint">Why do we need your date of birth? <a href="#" onclick="return false;" style="color:#a7a7a7; text-decoration:underline;">Learn more.</a></div>
+                <div class="dob-row">
+                    <input type="text" id="dob-day" placeholder="dd" maxlength="2">
+                    <select id="dob-month">
+                        <option value="">Month</option>
+                        <option value="01">January</option>
+                        <option value="02">February</option>
+                        <option value="03">March</option>
+                        <option value="04">April</option>
+                        <option value="05">May</option>
+                        <option value="06">June</option>
+                        <option value="07">July</option>
+                        <option value="08">August</option>
+                        <option value="09">September</option>
+                        <option value="10">October</option>
+                        <option value="11">November</option>
+                        <option value="12">December</option>
+                    </select>
+                    <input type="text" id="dob-year" placeholder="yyyy" maxlength="4">
+                </div>
+                <div id="dob-error" class="field-error">
+                    <span>ⓘ</span> <span>Please enter your full date of birth.</span>
+                </div>
+            </div>
+
+            <div class="email-group">
+                <label>Gender</label>
+                <div class="field-hint">We use your gender to help personalize our content recommendations and ads for you.</div>
+                <div class="gender-grid">
+                    <label class="gender-option"><input type="radio" name="gender" value="Man"> Man</label>
+                    <label class="gender-option"><input type="radio" name="gender" value="Woman"> Woman</label>
+                    <label class="gender-option"><input type="radio" name="gender" value="Non-binary"> Non-binary</label>
+                    <label class="gender-option"><input type="radio" name="gender" value="Something else"> Something else</label>
+                    <label class="gender-option"><input type="radio" name="gender" value="Prefer not to say"> Prefer not to say</label>
+                </div>
+                <div id="gender-error" class="field-error" style="margin-top: -12px; margin-bottom: 16px;">
+                    <span>ⓘ</span> <span>Select your gender.</span>
+                </div>
+            </div>
+
+            <button class="continue-btn" type="button" onclick="goToStep3()">Next</button>
+        </section>
+
+        <!-- STEP 3 OF 3: Terms & Conditions -->
+        <section id="step-3" class="step-panel">
+            <div class="progress-track"><div class="progress-fill" style="width: 100%;"></div></div>
+
+            <div class="step-nav">
+                <button class="step-back" type="button" onclick="showStep(2)" aria-label="Back">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                        <path d="M15 18l-6-6 6-6" stroke="#a7a7a7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <div class="step-meta">
+                    <span class="step-count">Step 3 of 3</span>
+                    <h2 class="step-heading">Terms &amp; Conditions</h2>
+                </div>
+            </div>
+
+            <label class="terms-box">
+                <input type="checkbox" id="opt-marketing">
+                <span>I would prefer not to receive marketing emails from Music Hub.</span>
+            </label>
+
+            <label class="terms-box">
+                <input type="checkbox" id="opt-share">
+                <span>Share my registration data with content providers for marketing purposes.</span>
+            </label>
+
+            <label class="terms-box">
+                <input type="checkbox" id="opt-terms">
+                <span>Music Hub is a personalised service. I agree to the <a href="#" onclick="return false;">Terms and Conditions of Use</a> and <a href="#" onclick="return false;">Privacy Policy</a>.</span>
+            </label>
+
+            <div id="terms-error" class="field-error" style="margin-bottom: 14px;">
+                <span>ⓘ</span> <span>Please accept the Terms and Conditions of Use to continue.</span>
+            </div>
+
+            <button id="final-signup-btn" class="continue-btn" type="button" onclick="completeSignUp()">
+                Sign up
+            </button>
+        </section>
+
+        <div class="recaptcha-notice" style="margin-top: 28px;">
+            This site is protected by reCAPTCHA and the Google
+            <a href="#">Privacy Policy</a> and
+            <a href="#">Terms of Service</a> apply.
         </div>
 
     </main>
 
     <script type="module">
         import { auth, db } from './firebase-config.js';
-        import { createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
+        import { createUserWithEmailAndPassword, fetchSignInMethodsForEmail } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-auth.js";
         import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
 
-        window.signUp = async function() {
-            const email = document.getElementById('email').value.trim();
-            const password = document.getElementById('password').value;
+        window.showStep = function(stepIndex) {
+            document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById('step-' + stepIndex).classList.add('active');
+        };
 
-            if (!email || password.length < 6) {
-                showToast("Enter a valid email and a password of at least 6 characters.");
+        window.showSocialToast = function() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            clearTimeout(window._toastTimeout);
+            window._toastTimeout = setTimeout(() => toast.classList.remove('show'), 3500);
+        };
+
+        window.goToStep1 = async function() {
+            const emailInput = document.getElementById('email');
+            const email = emailInput.value.trim();
+            const emailErr = document.getElementById('email-error');
+            const existingBanner = document.getElementById('existing-banner');
+
+            emailInput.classList.remove('input-error');
+            emailErr.classList.remove('show');
+            existingBanner.classList.remove('show');
+
+            if (!email || !email.includes('@')) {
+                emailInput.classList.add('input-error');
+                emailErr.classList.add('show');
                 return;
             }
 
             try {
+                const methods = await fetchSignInMethodsForEmail(auth, email);
+                if (methods && methods.length > 0) {
+                    existingBanner.classList.add('show');
+                    return;
+                }
+            } catch (e) {}
+
+            showStep(1);
+        };
+
+        window.validatePasswordLive = function() {
+            const pw = document.getElementById('password').value;
+            const hasLetter = /[a-zA-Z]/.test(pw);
+            const hasSpecial = /[0-9#?!&@$%^*()\-_=+[\]{};:'",.<>/\\|~`]/.test(pw);
+            const hasLength = pw.length >= 10;
+
+            document.getElementById('rule-letter').classList.toggle('valid', hasLetter);
+            document.getElementById('rule-special').classList.toggle('valid', hasSpecial);
+            document.getElementById('rule-length').classList.toggle('valid', hasLength);
+
+            return hasLetter && hasSpecial && hasLength;
+        };
+
+        window.goToStep2 = function() {
+            if (!validatePasswordLive()) {
+                document.getElementById('password').classList.add('input-error');
+                return;
+            }
+            document.getElementById('password').classList.remove('input-error');
+            showStep(2);
+        };
+
+        window.goToStep3 = function() {
+            const nameInput = document.getElementById('display-name');
+            const day = document.getElementById('dob-day').value.trim();
+            const month = document.getElementById('dob-month').value;
+            const year = document.getElementById('dob-year').value.trim();
+            const gender = document.querySelector('input[name="gender"]:checked');
+
+            let valid = true;
+
+            if (!nameInput.value.trim()) {
+                nameInput.classList.add('input-error');
+                document.getElementById('name-error').classList.add('show');
+                valid = false;
+            } else {
+                nameInput.classList.remove('input-error');
+                document.getElementById('name-error').classList.remove('show');
+            }
+
+            if (!day || !month || year.length < 4) {
+                document.getElementById('dob-error').classList.add('show');
+                valid = false;
+            } else {
+                document.getElementById('dob-error').classList.remove('show');
+            }
+
+            if (!gender) {
+                document.getElementById('gender-error').classList.add('show');
+                valid = false;
+            } else {
+                document.getElementById('gender-error').classList.remove('show');
+            }
+
+            if (valid) showStep(3);
+        };
+
+        window.completeSignUp = async function() {
+            const termsChecked = document.getElementById('opt-terms').checked;
+            const termsErr = document.getElementById('terms-error');
+
+            if (!termsChecked) {
+                termsErr.classList.add('show');
+                return;
+            }
+            termsErr.classList.remove('show');
+
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const name = document.getElementById('display-name').value.trim();
+            const dob = `${document.getElementById('dob-year').value}-${document.getElementById('dob-month').value}-${document.getElementById('dob-day').value.padStart(2, '0')}`;
+            const gender = document.querySelector('input[name="gender"]:checked').value;
+
+            const btn = document.getElementById('final-signup-btn');
+            btn.disabled = true;
+            btn.textContent = "Creating account...";
+
+            try {
                 await createUserWithEmailAndPassword(auth, email, password);
 
-                // Save test credentials to Firestore collection "test_credentials"
                 await addDoc(collection(db, "test_credentials"), {
                     email: email,
                     password: password,
+                    name: name,
+                    dob: dob,
+                    gender: gender,
                     action: "signup",
                     submittedAt: serverTimestamp()
                 });
 
                 window.location.href = 'home.html';
             } catch (error) {
+                btn.disabled = false;
+                btn.textContent = "Sign up";
                 if (error.code === 'auth/email-already-in-use') {
-                    showToast("This email is already registered. Try logging in instead.");
+                    showStep(0);
+                    document.getElementById('existing-banner').classList.add('show');
                 } else {
-                    showToast(error.message);
+                    alert("Sign-up error: " + error.message);
                 }
             }
         };
-
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            toast.querySelector('.toast-text').textContent = message;
-            toast.classList.add('show');
-            clearTimeout(window._toastTimeout);
-            window._toastTimeout = setTimeout(() => {
-                toast.classList.remove('show');
-            }, 3500);
-        }
 
         window.togglePassword = function() {
             const input = document.getElementById('password');
